@@ -3,37 +3,505 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AASIST4: A Large-Scale Study of Speech Deepfake Detection</title>
-<meta name="description" content="AASIST4: a speech deepfake detector and a large-scale study across foundation models, data and benchmarks.">
+<title>AASIST4 project page</title>
+<meta name="claude:search" content="Project page for AASIST4, a speech deepfake detector, and its technical report. A cobalt hero with an animated waveform scanner, an interactive comparison chart, a benchmark explorer over the additional benchmarks and fifteen test sets, a clickable architecture, the study's findings and a searchable snapshot of the Speech Anti-Spoofing Arena systems. Like an academic paper landing page.">
+<meta name="description" content="AASIST4: a speech deepfake detector that generalises to new generators, languages and channels. Technical report, model, code, datasets and the Speech Anti-Spoofing Arena.">
+<link rel="icon" href="static/hf-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#0b0b0b; --muted:#52514e; --accent:#2a78d6; --bg:#fbfaf7; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width:760px; margin:0 auto; padding:72px 24px; text-align:center; }
-  .label { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600; }
-  h1 { font-size:clamp(28px,5vw,42px); line-height:1.15; margin:12px 0 8px; }
-  .sub { color:var(--muted); font-size:18px; margin:0 0 24px; }
-  .authors { color:var(--muted); font-size:15px; margin-bottom:4px; }
-  .aff { color:var(--muted); font-size:13px; margin-bottom:32px; }
-  .links { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:24px 0 40px; }
-  .links a { padding:9px 16px; border-radius:999px; background:var(--ink); color:#fff; text-decoration:none; font-size:14px; }
-  .links a.soon { background:#e6e4dd; color:var(--muted); pointer-events:none; }
-  .note { border-top:1px solid #e6e4dd; padding-top:24px; color:var(--muted); font-size:15px; }
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--pale:light-dark(#eef2ff,#11182e);--ink:light-dark(#0b1020,#e8ebf5);--mute:light-dark(#5a6178,#9aa3bd);--rule:light-dark(#dde2f0,#232c48);--co:#1240e0;--co2:#0b2a9e;--hot:#ff5a36;--card:light-dark(#ffffff,#0f1526)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:700;margin:0 0 14px;letter-spacing:-.015em}
+h3{font-size:19px;line-height:1.25;margin:0 0 6px;font-weight:600}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding-block:clamp(44px,7vw,96px);padding-inline:max(5vw,16px)}
+.w{max-width:1200px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+.pale{background:var(--pale)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.scroll{overflow-x:auto}
+
+/* hero */
+.hero{background:var(--co);color:#fff;position:relative;overflow:hidden;padding-top:clamp(28px,4vw,48px)}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% 40%;height:80%;background:radial-gradient(closest-side,#2f62ff,transparent);opacity:.7;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,64px);position:relative;z-index:1}
+.orgs{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.orgs img{height:28px;border-radius:6px;background:#fff;padding:3px}
+.orgs i{width:1px;height:18px;background:#ffffff55}
+.tag{font-size:14px;opacity:.85}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,5.2vw,60px);line-height:1.02;font-weight:700;letter-spacing:-.025em;margin:0 0 18px}
+.hero h1 b{display:block;font-size:.5em;font-weight:500;opacity:.88;letter-spacing:-.01em;margin-top:12px;line-height:1.2}
+.authors{font-size:16px;opacity:.95;margin:0 0 4px;max-width:60ch}
+.authors span{white-space:nowrap}
+.hero sup{font-size:.65em;opacity:.8}
+.aff{font-size:14px;opacity:.8;margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;background:#fff;color:var(--co2);text-decoration:none;font-weight:700;font-size:15.5px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn img,.btn svg{height:20px;width:20px}
+.btn.ghost{background:#ffffff1a;color:#fff;border:1px solid #ffffff40}
+.btn.off{background:transparent;color:#ffffffb0;border:1px dashed #ffffff60;cursor:default}
+.btn.off:hover{transform:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.scan{position:relative;background:#0a1a6b;border-radius:20px;padding:18px;box-shadow:0 30px 60px -30px #000a,inset 0 0 0 1px #ffffff1f}
+.scan canvas{display:block;width:100%;height:230px}
+.scan .row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#c9d4ff;gap:10px;flex-wrap:wrap}
+.verdict{font-family:"JetBrains Mono",monospace;font-weight:500;padding:4px 10px;border-radius:8px;background:#ffffff14;transition:background .3s,color .3s}
+.verdict.fake{background:var(--hot);color:#fff}
+.verdict.real{background:#2ad19a;color:#04251a}
+.meter{height:8px;border-radius:8px;background:#ffffff1f;margin:12px 0 10px;overflow:hidden}
+.meter i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#2ad19a,#ffd23f,var(--hot));transition:width .5s}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:clamp(36px,5vw,64px);background:#ffffff30;border-radius:16px;overflow:hidden;position:relative;z-index:1}
+.stats div{background:var(--co);padding:20px 22px}
+.stats b{display:block;font:700 clamp(28px,3.6vw,44px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.stats span{display:block;font-size:14px;opacity:.85;margin-top:8px;line-height:1.35}
+
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:2px;max-width:1200px;margin:0 auto;padding:0 max(5vw,16px);white-space:nowrap}
+nav a{flex:none;padding:14px 12px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14.5px;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--co)}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--pale);border-radius:12px;margin:6px 0 22px}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.pale .seg{background:var(--bg)}
+.pale .seg button[aria-pressed=true]{background:var(--co);color:#fff}
+
+/* bars */
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(7em,12em) minmax(0,1fr) 3.6em;gap:12px;align-items:center;font-size:14.5px}
+.bar .t{height:22px;background:transparent;border-radius:6px;position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:light-dark(#c9d2ea,#2b3658);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar.me{font-weight:700}
+.bar.me .t i{background:var(--hot)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-family:"JetBrains Mono",monospace;font-size:14px}
+.bar.more{display:none}
+.showall .bar.more{display:grid}
+.kicker{font:700 clamp(64px,10vw,120px)/.9 "Space Grotesk",sans-serif;color:var(--co);letter-spacing:-.04em;margin:0 0 10px}
+.kicker small{font-size:.35em;letter-spacing:0;color:var(--mute);font-weight:500}
+.linkbtn{min-height:44px;margin-top:10px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:600 14.5px Inter,sans-serif;cursor:pointer}
+.note{font-size:14px;color:var(--mute)}
+
+/* radar */
+.figure{background:#fff;border-radius:18px;padding:clamp(10px,2vw,24px);box-shadow:0 1px 0 var(--rule),0 20px 40px -28px #0b102055}
+.figure img{display:block;width:100%;height:auto}
+
+/* benchmarks */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.bcard{background:var(--card);border-radius:18px;padding:clamp(18px,2.5vw,28px);border:1px solid var(--rule)}
+.bcard .big{font:700 clamp(44px,6vw,72px)/1 "Space Grotesk",sans-serif;color:var(--hot);letter-spacing:-.03em}
+.bcard .rk{display:inline-block;margin:12px 0 16px;padding:4px 12px;border-radius:999px;background:var(--co);color:#fff;font-weight:600;font-size:14px}
+.bcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
+.bcard dt{color:var(--mute)}
+.bcard dd{margin:0}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(20px,3vw,40px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:600 14.5px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.explain{background:var(--card);border-left:4px solid var(--hot);border-radius:0 14px 14px 0;padding:18px 20px;min-height:170px}
+.explain .sz{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--co)}
+
+/* findings */
+.find{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:10px}
+.find button{text-align:left;min-height:120px;padding:16px;border-radius:16px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:600 16px/1.3 "Space Grotesk",sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .15s}
+.find button:hover{transform:translateY(-3px)}
+.find button span{font:700 28px/1 "Space Grotesk",sans-serif;color:var(--rule)}
+.find button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.find button[aria-pressed=true] span{color:var(--hot)}
+.fdetail{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border-radius:16px;padding:22px 24px;border:1px solid var(--rule)}
+.fdetail .num{font:700 clamp(40px,5vw,60px)/1 "Space Grotesk",sans-serif;color:var(--hot);letter-spacing:-.03em}
+.fdetail p{margin:0}
+
+/* arena tables */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;width:min(320px,100%)}
+.tools .seg{margin:0}
+.tbl{background:var(--card);border-radius:16px;border:1px solid var(--rule);max-height:560px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{position:sticky;top:0;background:var(--card);text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:12px 14px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tier{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700}
+.tier.gold{background:#ffe27a;color:#5a4300}.tier.silver{background:#dfe3ec;color:#3a4256}.tier.unpublished{background:var(--pale);color:var(--mute)}.tier.ours{background:var(--hot);color:#fff}
+tr.me td{background:color-mix(in srgb,var(--hot) 10%,transparent);font-weight:600}
+.st{font-size:12.5px;font-weight:600;color:var(--mute)}
+.st.frozen{color:var(--co)}
+.count{font-size:14px;color:var(--mute)}
+td a{color:var(--co);text-decoration:none}td a:hover{text-decoration:underline}
+
+/* release */
+.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rel div{background:var(--card);border-radius:16px;padding:20px;border:1px solid var(--rule)}
+.rel h3{color:var(--co);font-size:15px;margin-bottom:10px}
+.rel a{display:block;padding:8px 0;border-top:1px solid var(--rule);text-decoration:none;font-weight:600;font-size:15px}
+.rel a small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
+.rel a:hover{color:var(--co)}
+.bib{position:relative}
+pre{background:#0b1020;color:#dfe5ff;border-radius:16px;padding:22px;font:13.5px/1.6 "JetBrains Mono",monospace;overflow-x:auto;margin:0}
+#copy{position:absolute;top:12px;right:12px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--hot);color:#fff;font:600 14.5px Inter,sans-serif;cursor:pointer}
+footer{background:var(--co);color:#fff}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:14.5px}
+
+@media(max-width:900px){.hgrid,.split,.bench,.arch{grid-template-columns:minmax(0,1fr)}.find{grid-template-columns:repeat(2,minmax(0,1fr))}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rel{grid-template-columns:minmax(0,1fr)}.fdetail{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(6em,9em) minmax(0,1fr) 3.2em;font-size:13.5px}table{font-size:13.5px}}
 </style>
 </head>
 <body>
-<main>
-  <div class="label">Technical Report · December 2026</div>
-  <h1>AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks</h1>
-  <p class="sub">85 trained models, 76 systems in an open arena, 15 test benchmarks, 26,000 training hours and 3 new datasets</p>
-  <div class="authors">Kirill Borodin, Maxim Maslov, Vasilii Kudryavtsev, German Berezin, Ksenia Lysikova, Nikita Vasiliev, Ivan Viakhirev, Grach Mkrtchian</div>
-  <div class="aff">lab260 · BitmanagerAI</div>
-  <div class="links">
-    <a class="soon">Paper (coming soon)</a>
-    <a href="https://huggingface.co/collections/bitmanagerai-speech-lab/aasist4">Hugging Face collection</a>
-    <a href="https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena">Speech Anti-Spoofing Arena</a>
+
+<section class="hero band" id="top">
+  <div class="w">
+    <div class="top">
+      <div class="orgs"><img src="static/bm_mark.png" alt="">BitmanagerAI<i></i><img src="static/logo_lab260.png" alt="">lab260</div>
+      <div class="tag">Technical report · December 2026</div>
+    </div>
+    <div class="hgrid">
+      <div>
+        <h1>AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks<b>A speech deepfake detector that keeps working on new generators, languages and channels.</b></h1>
+        <p class="authors"><span>Kirill Borodin<sup>1,2</sup></span>, <span>Maxim Maslov<sup>2</sup></span>, <span>Vasilii Kudryavtsev<sup>1,2</sup></span>, <span>German Berezin<sup>2</sup></span>, <span>Ksenia Lysikova<sup>2</sup></span>, <span>Nikita Vasiliev<sup>1,2</sup></span>, <span>Ivan Viakhirev<sup>2</sup></span>, <span>Grach Mkrtchian<sup>1,2</sup></span></p>
+        <p class="aff"><sup>1</sup>BitmanagerAI, Dubai, UAE &nbsp;·&nbsp; <sup>2</sup>lab260, Yerevan, Armenia</p>
+        <div class="btns">
+          <span class="btn off" aria-disabled="true">Paper · arXiv soon</span>
+          <a class="btn" href="https://huggingface.co/lab260/AASIST4"><img src="static/hf-logo.png" alt="">Model</a>
+          <a class="btn" href="https://github.com/lab260ai/AASIST4"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+          <a class="btn ghost" href="https://huggingface.co/collections/bitmanagerai-speech-lab/aasist4">Collection</a>
+          <a class="btn ghost" href="https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena">Arena</a>
+        </div>
+      </div>
+      <div class="scan" aria-label="Animated illustration: a detector scans incoming speech and labels each clip">
+        <div class="row"><span class="mono">incoming audio · 16 kHz</span><span class="verdict" id="verdict">scanning…</span></div>
+        <canvas id="wave"></canvas>
+        <div class="meter"><i id="meter"></i></div>
+        <div class="row"><span>bona fide</span><span class="mono" id="clip">clip 0001</span><span>spoof</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>4.05%</b><span>pooled EER on 15 public test sets</span></div>
+      <div><b>16 / 20</b><span>test sets where it is the best system</span></div>
+      <div><b>26,000 h</b><span>training audio, 42 corpora, 40+ languages</span></div>
+      <div><b>80+</b><span>trained models in the controlled study</span></div>
+    </div>
   </div>
-  <p class="note">The project page is under construction. Results, figures and code will appear here with the paper.</p>
-</main>
+</section>
+
+<nav aria-label="Sections"><div class="scroll" id="nav">
+  <a href="#results">Results</a><a href="#benchmarks">New benchmarks</a><a href="#model">Model</a><a href="#study">Findings</a><a href="#arena">Arena</a><a href="#release">Release</a><a href="#citation">Citation</a>
+</div></nav>
+
+<section class="band" id="results">
+  <div class="w split">
+    <div>
+      <p class="kicker" id="kick">3×<small> lower EER</small></p>
+      <h2>Four times lower error than the best released detector</h2>
+      <p class="lede">Pooled EER of AASIST4 against fifteen released detectors. Switch between the nine test sets that every system shares and all fifteen, which only nine detectors were scored on.</p>
+      <p class="note">EER: the error rate at the threshold where false acceptance equals false rejection. Lower is better.</p>
+    </div>
+    <div>
+      <div class="seg" role="group" aria-label="Test sets">
+        <button type="button" id="s9" aria-pressed="true">9 shared sets</button>
+        <button type="button" id="s15" aria-pressed="false">All 15 sets</button>
+      </div>
+      <div class="bars" id="cmp"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pale">
+  <div class="w split">
+    <div>
+      <h2>Ahead on almost every axis</h2>
+      <p class="lede">EER on 21 test sets: the fifteen main sets, five additional Russian, dysarthric and Arabic benchmarks, and LRLspoof. A larger polygon is better.</p>
+      <p class="note">AASIST4 uses 32 test-time windows in this chart; all other numbers on this page use one 4.04 s window. Lines of released systems skip the sets they were trained on.</p>
+    </div>
+    <div class="figure"><img src="static/comparison_radar.png" alt="Radar chart of EER on 21 test sets. AASIST4's polygon encloses those of eight released detectors on nearly every axis."></div>
+  </div>
+</section>
+
+<section class="band" id="benchmarks">
+  <div class="w">
+    <h2>Every benchmark, one click away</h2>
+    <p class="lede">AASIST4 against other detectors on the fifteen test sets of the report and on five additional benchmarks plus LRLspoof: our three releases (RuASD, EchoOfDysarthria, LRLspoof) and the external ArA-DF 2026 challenge. Pick a group, then a benchmark.</p>
+    <div class="seg" role="group" aria-label="Group" id="gseg"></div>
+    <div class="chips" role="group" aria-label="Benchmark" id="bseg" style="margin-bottom:22px"></div>
+    <div class="bench">
+      <div class="bcard">
+        <h3 id="bname"></h3>
+        <p class="note" id="bdesc"></p>
+        <div class="big" id="bval"></div>
+        <div class="rk" id="brank"></div>
+        <dl id="bdl"></dl>
+      </div>
+      <div>
+        <div class="bars" id="blist"></div>
+        <button type="button" class="linkbtn" id="ball">Show all systems</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pale" id="model">
+  <div class="w">
+    <h2>The model</h2>
+    <p class="lede">A W2V-BERT 2.0 encoder feeds a scaled AASIST graph back-end. 581 M parameters, of which 0.78 M in the back-end. Click a part.</p>
+    <div class="arch">
+      <div class="figure"><img src="static/aasist4_arch.png" alt="Architecture diagram: waveform to W2V-BERT 2.0 with learned layer weights, bridge MLP, six ConvNeXt blocks, attention pooling into spectral and temporal graphs, eight HS-GAL branches, max over branches and read-out."></div>
+      <div>
+        <div class="chips" id="chips"></div>
+        <div class="explain"><h3 id="pt"></h3><div class="sz" id="ps"></div><p id="pd" style="margin-top:8px"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="study">
+  <div class="w">
+    <h2>What 80+ trained models teach</h2>
+    <p class="lede">Each experiment changes one factor and keeps everything else fixed. Five findings make the recipe.</p>
+    <div class="find" id="find"></div>
+    <div class="fdetail"><div class="num" id="fn"></div><div><h3 id="ft"></h3><p id="fd"></p></div></div>
+  </div>
+</section>
+
+<section class="band pale" id="arena">
+  <div class="w">
+    <h2>The Speech Anti-Spoofing Arena</h2>
+    <p class="lede">An open leaderboard where every result is recomputed from pinned score files, training-data overlap is declared per dataset, and solved datasets are frozen. Snapshot of 14 December 2026, with AASIST4 added: 76 systems, 34 datasets, 2,369 verified results and 6.31 M trials. Scores are on the <a href="https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena" style="color:var(--co)">live board</a>.</p>
+    <div id="sysview">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search systems, families, backbones" aria-label="Search systems">
+        <span class="count" id="cnt"></span>
+      </div>
+      <div class="tbl"><table class="stack"><thead><tr><th class="r">Rank</th><th>System</th><th>Tier</th><th>Family</th><th>Backbone</th><th class="r">Params (M)</th><th class="r">Datasets run</th><th>Weights</th></tr></thead><tbody id="sysb"></tbody></table></div>
+      <p class="note" style="margin-top:10px">Gold: all 34 datasets run; silver: partial. Published systems are ranked together by mean EER; systems without a paper form the unpublished tier and are not ranked. AASIST4 is being added to the board; its rank comes from its evaluation with the Arena pipeline (mean EER 1.6% on the datasets scored so far, against 6.4% for the next system).</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="release">
+  <div class="w">
+    <h2>Everything is released</h2>
+    <p class="lede">Model, code, datasets and the Arena, collected in one <a href="https://huggingface.co/collections/bitmanagerai-speech-lab/aasist4" style="color:var(--co)">Hugging Face collection</a>.</p>
+    <div class="rel">
+      <div><h3>Models</h3>
+        <a href="https://huggingface.co/lab260/AASIST4">AASIST4<small>PyTorch, ONNX, TensorRT</small></a>
+        <a href="https://huggingface.co/lab260/Spectra-AASIST">Spectra-AASIST<small>preliminary experiment</small></a>
+        <a href="https://huggingface.co/lab260/Spectra-AASIST3">Spectra-AASIST3<small>preliminary experiment</small></a>
+        <a href="https://huggingface.co/lab260/spectra_0">Spectra-0<small>preliminary experiment</small></a></div>
+      <div><h3>Datasets</h3>
+        <a href="https://huggingface.co/datasets/lab260/LRLspoof">LRLspoof<small>66 languages</small></a>
+        <a href="https://huggingface.co/datasets/lab260/EchoOfDysarthria">EchoOfDysarthria<small>dysarthric speech</small></a>
+        <a href="https://huggingface.co/datasets/lab260/RuASD">RuASD<small>Russian with channel simulation</small></a></div>
+      <div><h3>Code and Arena</h3>
+        <a href="https://github.com/lab260ai/AASIST4">AASIST4<small>training and evaluation</small></a>
+        <a href="https://github.com/lab260ai/speech_spoof_bench">speech_spoof_bench<small>Arena toolkit and CI</small></a>
+        <a href="https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena">Leaderboard<small>live board</small></a>
+        <a href="https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/arena-manifest">Manifest<small>pinned Core Set</small></a></div>
+      <div><h3>Related papers</h3>
+        <a href="https://arxiv.org/abs/2603.02364">LRLspoof<small>Interspeech 2026</small></a>
+        <a href="https://arxiv.org/abs/2604.02374">RuASD<small>IEEE Access 2026</small></a>
+        <a href="https://arxiv.org/abs/2507.11777">Towards Scalable AASIST<small>preprint</small></a>
+        <a href="https://arxiv.org/abs/2602.17711">Interpreting multi-branch architectures<small>Mathematics 2026</small></a>
+        <a href="https://arxiv.org/abs/2610.00539">Collapse, not invariance<small>submitted</small></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pale" id="citation">
+  <div class="w">
+    <h2>Citation</h2>
+    <div class="bib"><button id="copy" type="button">Copy</button>
+<pre id="bibtex">@misc{borodin2026aasist4,
+  title  = {{AASIST4}: A Large-Scale Study of Speech Deepfake Detection
+            across Foundation Models, Data and Benchmarks},
+  author = {Borodin, Kirill and Maslov, Maxim and Kudryavtsev, Vasilii and
+            Berezin, German and Lysikova, Ksenia and Vasiliev, Nikita and
+            Viakhirev, Ivan and Mkrtchian, Grach},
+  year   = {2026},
+  note   = {Technical report}
+}</pre></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="w"><span>BitmanagerAI · lab260 · 2026</span><a href="#top" style="color:#fff">Back to top ↑</a></div>
+</footer>
+
+<script id="data" type="application/json">{"sys":[{"n":"XLS-R-2B-AntiDeepfake-NDA","t":"silver","r":1,"f":"SSL+pooling head","b":"XLS-R-2B","p":2162.9,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"DF Arena 1B","t":"gold","r":2,"f":"SSL+layer-attention head","b":"XLS-R-1B","p":1147.8,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2603.06164"},{"n":"XLS-R-2B-AntiDeepfake","t":"silver","r":3,"f":"SSL+pooling head","b":"XLS-R-2B","p":2162.9,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"XLS-R-1B-AntiDeepfake-NDA","t":"silver","r":4,"f":"SSL+pooling head","b":"XLS-R-1B","p":965.5,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"XLS-R-1B-AntiDeepfake","t":"silver","r":5,"f":"SSL+pooling head","b":"XLS-R-1B","p":965.5,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"MMS-1B-AntiDeepfake-NDA","t":"silver","r":6,"f":"SSL+pooling head","b":"MMS-1B","p":965.5,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"DF Arena 500M","t":"gold","r":7,"f":"SSL+layer-attention head","b":"XLS-R-300M","p":436.2,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2603.06164"},{"n":"XLSR-Nes2Net-LA","t":"gold","r":8,"f":"Nes2Net","b":"XLS-R-300M","p":318.0,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2512.07352"},{"n":"MMS-1B-AntiDeepfake","t":"silver","r":9,"f":"SSL+pooling head","b":"MMS-1B","p":965.5,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"Wav2Vec2-Large-AntiDeepfake-NDA","t":"silver","r":10,"f":"SSL+pooling head","b":"wav2vec2-Large-LV60","p":317.4,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"Codecfake-W2V2-AASIST-CoTrain","t":"gold","r":11,"f":"AASIST","b":"XLS-R-300M (frozen)","p":76.6,"c":34,"o":true,"y":"2024","u":"https://arxiv.org/abs/2405.04880"},{"n":"MMS-300M-AntiDeepfake-NDA","t":"silver","r":12,"f":"SSL+pooling head","b":"MMS-300M","p":317.4,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"Wav2Vec2-Large-AntiDeepfake","t":"silver","r":13,"f":"SSL+pooling head","b":"wav2vec2-Large-LV60","p":317.4,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"MMS-300M-AntiDeepfake","t":"silver","r":14,"f":"SSL+pooling head","b":"MMS-300M","p":317.4,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"UTCN-XLSR2B-LogReg","t":"gold","r":15,"f":"SSL+linear head","b":"XLS-R-2B (first 9 layers, frozen)","p":433.1,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.09606"},{"n":"Codecfake-W2V2-AASIST-Codec","t":"gold","r":16,"f":"AASIST","b":"XLS-R-300M (frozen)","p":76.6,"c":34,"o":true,"y":"2024","u":"https://arxiv.org/abs/2405.04880"},{"n":"HuBERT-XL-AntiDeepfake","t":"silver","r":17,"f":"SSL+pooling head","b":"HuBERT-XL","p":965.0,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"Wav2Vec2-Small-AntiDeepfake-NDA","t":"silver","r":18,"f":"SSL+pooling head","b":"wav2vec2-Base","p":95.0,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"Wav2Vec2-Small-AntiDeepfake","t":"silver","r":19,"f":"SSL+pooling head","b":"wav2vec2-Base","p":95.0,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"XLSR-MamBo","t":"gold","r":20,"f":"Mamba","b":"XLS-R-300M","p":319.4,"c":34,"o":true,"y":"2026","u":"https://aclanthology.org/2026.findings-acl.1573/"},{"n":"DeepFense-CodecFake-W2V2-MLP","t":"gold","r":21,"f":"SSL+MLP head","b":"XLS-R-300M","p":317.5,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2604.08450"},{"n":"XLSR-SLS","t":"gold","r":22,"f":"SLS","b":"XLS-R-300M","p":340.8,"c":34,"o":true,"y":"2024","u":"https://doi.org/10.1145/3664647.3681345"},{"n":"SSL Feature Gating","t":"gold","r":23,"f":"SSL+gated conv head","b":"XLS-R-300M","p":318.1,"c":34,"o":true,"y":"2025","u":"https://dl.acm.org/doi/10.1145/3746027.3754568"},{"n":"XLSR-Mamba-DF","t":"gold","r":24,"f":"Mamba","b":"XLS-R-300M","p":319.3,"c":34,"o":true,"y":"2024","u":"https://arxiv.org/abs/2411.10027"},{"n":"XLSR-Conformer-TCM-DF","t":"gold","r":25,"f":"Conformer-TCM","b":"XLS-R-300M","p":321.2,"c":34,"o":true,"y":"2024","u":"https://www.isca-archive.org/interspeech_2024/truong24b_interspeech.html"},{"n":"Fake-Mamba","t":"gold","r":26,"f":"Mamba","b":"XLS-R-300M","p":321.3,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2508.09294"},{"n":"DPDA-GA-Mamba","t":"gold","r":27,"f":"Mamba","b":"XLS-R-300M","p":319.3,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2509.20682"},{"n":"DPDA-GA-TCM","t":"gold","r":28,"f":"Conformer-TCM","b":"XLS-R-300M","p":321.2,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2509.20682"},{"n":"SSL-Mamba","t":"gold","r":29,"f":"Mamba","b":"XLS-R-300M","p":317.5,"c":34,"o":true,"y":"2025","u":"https://www.isca-archive.org/interspeech_2025/tran25b_interspeech.html"},{"n":"Nes2Net-X-CtrSVDD","t":"gold","r":30,"f":"Nes2Net","b":"WavLM-Large","p":316.0,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2504.05657"},{"n":"Nes2Net","t":"gold","r":31,"f":"Nes2Net","b":"XLS-R-300M","p":317.9,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2504.05657"},{"n":"Vocoded-VoxCeleb2-SSL-P2","t":"gold","r":32,"f":"SSL+pooling head","b":"XLSR-53 x2 (vocoded-VoxCeleb2 cont. pretraining)","p":635.0,"c":34,"o":true,"y":"2023","u":"https://arxiv.org/abs/2309.06014"},{"n":"HoliAntiSpoof","t":"gold","r":33,"f":"audio-LLM","b":"Qwen2.5-Omni-7B","p":8255.3,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2602.04535"},{"n":"DPDA-GA-AASIST","t":"gold","r":34,"f":"AASIST","b":"XLS-R-300M","p":317.8,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2509.20682"},{"n":"SONAR-Full","t":"gold","r":35,"f":"multi-view (other)","b":"XLS-R-300M (x2)","p":641.5,"c":34,"o":true,"y":"2025","u":"https://proceedings.mlr.press/v306/hidekel26a.html"},{"n":"SpoofSUPERB-XLSR","t":"gold","r":36,"f":"SSL+linear head","b":"XLS-R-300M (frozen)","p":317.7,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2603.01482"},{"n":"Vocoded-VoxCeleb2-SSL-P3","t":"gold","r":37,"f":"SSL+pooling head","b":"XLSR-53 (distilled student)","p":317.6,"c":34,"o":true,"y":"2023","u":"https://arxiv.org/abs/2309.06014"},{"n":"SpoofSUPERB-UniSpeechSAT","t":"gold","r":38,"f":"SSL+linear head","b":"UniSpeech-SAT-Large (frozen)","p":315.7,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2603.01482"},{"n":"XLSR-Mamba-LA","t":"gold","r":39,"f":"Mamba","b":"XLS-R-300M","p":319.3,"c":34,"o":true,"y":"2024","u":"https://arxiv.org/abs/2411.10027"},{"n":"ProSDD-ASV5","t":"gold","r":40,"f":"SSL+pooling head","b":"XLS-R-300M","p":316.0,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2604.13229"},{"n":"HuBERT-XL-AntiDeepfake-NDA","t":"silver","r":41,"f":"SSL+pooling head","b":"HuBERT-XL","p":965.0,"c":22,"o":true,"y":"2025","u":"https://arxiv.org/abs/2506.21090"},{"n":"W2V2-AASIST","t":"gold","r":42,"f":"AASIST","b":"XLS-R-300M","p":317.8,"c":34,"o":true,"y":"2022","u":"https://arxiv.org/abs/2202.12233"},{"n":"AMSDF","t":"gold","r":43,"f":"multi-view (other)","b":"XLS-R-300M","p":325.4,"c":34,"o":true,"y":"2024","u":"https://ieeexplore.ieee.org/document/10605761"},{"n":"ProSDD-ASV19","t":"gold","r":44,"f":"SSL+pooling head","b":"XLS-R-300M","p":316.0,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2604.13229"},{"n":"WeDefense-W2V2-Large-MHFA","t":"gold","r":45,"f":"SSL+MHFA head","b":"wav2vec2-Large-LS960","p":318.7,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2601.15240"},{"n":"Vocoded-VoxCeleb2-SSL-P1","t":"gold","r":46,"f":"SSL+pooling head","b":"XLSR-53 (vocoded-VoxCeleb2 cont. pretraining)","p":317.6,"c":34,"o":true,"y":"2023","u":"https://arxiv.org/abs/2309.06014"},{"n":"WeDefense-WavLM-Base-Pruned","t":"gold","r":47,"f":"SSL+MHFA head","b":"WavLM-Base+ (pruned)","p":86.1,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2508.16232"},{"n":"AASIST3","t":"gold","r":48,"f":"AASIST","b":"XLSR-53 (300M)","p":321.7,"c":34,"o":true,"y":"2024","u":"https://arxiv.org/abs/2408.17352"},{"n":"Whisper-MFCC-MesoNet","t":"gold","r":49,"f":"raw/spectral","b":"Whisper-tiny.en","p":7.7,"c":34,"o":true,"y":"2023","u":"https://arxiv.org/abs/2306.01428"},{"n":"NII-SLT26-Whisper-FC","t":"gold","r":50,"f":"SSL+linear head","b":"Whisper-large-v2","p":636.8,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2610.17617"},{"n":"WST-Graph-Q82","t":"gold","r":51,"f":"raw/spectral","b":"none (wavelet scattering)","p":0.1,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2609.29372"},{"n":"NII-SLT26-Qwen2Audio-Gen","t":"silver","r":52,"f":"audio-LLM","b":"Qwen2-Audio-7B","p":8397.1,"c":33,"o":true,"y":"2026","u":"https://arxiv.org/abs/2610.17617"},{"n":"CLAD","t":"gold","r":53,"f":"AASIST","b":"none (sinc/raw)","p":0.3,"c":34,"o":true,"y":"2024","u":"https://arxiv.org/abs/2404.15854"},{"n":"NII-SLT26-XLSR-FC","t":"gold","r":54,"f":"SSL+linear head","b":"XLS-R-300M","p":315.4,"c":34,"o":true,"y":"2026","u":"https://arxiv.org/abs/2610.17617"},{"n":"RawBMamba","t":"gold","r":55,"f":"Mamba","b":"none (sinc/raw)","p":0.7,"c":34,"o":true,"y":"2024","u":"https://arxiv.org/abs/2406.06086"},{"n":"RawTFNet","t":"gold","r":56,"f":"raw/spectral","b":"none (sinc/raw)","p":0.2,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2507.08227"},{"n":"AASIST-L","t":"gold","r":57,"f":"AASIST","b":"none (sinc/raw)","p":0.1,"c":34,"o":true,"y":"2021","u":"https://arxiv.org/abs/2110.01200"},{"n":"NII-SLT26-Qwen2Audio-Cls","t":"silver","r":58,"f":"audio-LLM","b":"Qwen2-Audio-7B","p":7758.0,"c":33,"o":true,"y":"2026","u":"https://arxiv.org/abs/2610.17617"},{"n":"RawNetLite","t":"gold","r":59,"f":"raw/spectral","b":"none (sinc/raw)","p":0.2,"c":34,"o":true,"y":"2025","u":"https://arxiv.org/abs/2504.20923"},{"n":"AASIST","t":"gold","r":60,"f":"AASIST","b":"none (sinc/raw)","p":0.3,"c":34,"o":true,"y":"2021","u":"https://arxiv.org/abs/2110.01200"},{"n":"ResCapsGuard","t":"gold","r":61,"f":"raw/spectral","b":"none (sinc/raw)","p":1.6,"c":34,"o":true,"y":"2024","u":"https://etasr.com/index.php/ETASR/article/view/8906"},{"n":"Res2TCNGuard","t":"gold","r":62,"f":"raw/spectral","b":"none (sinc/raw)","p":0.2,"c":34,"o":true,"y":"2024","u":"https://etasr.com/index.php/ETASR/article/view/8906"},{"n":"M1","t":"unpublished","r":null,"f":"undisclosed","b":"undisclosed","p":null,"c":23,"o":false,"y":"","u":""},{"n":"Pellav3","t":"unpublished","r":null,"f":"multi-view (other)","b":"XLS-R-1B + w2v-BERT-2.0","p":1544.1,"c":34,"o":true,"y":"","u":""},{"n":"Spectra-AASIST3","t":"unpublished","r":null,"f":"AASIST","b":"XLS-R-300M","p":318.9,"c":34,"o":true,"y":"","u":""},{"n":"Spectra-AASIST","t":"unpublished","r":null,"f":"AASIST","b":"XLS-R-300M","p":316.0,"c":34,"o":true,"y":"","u":""},{"n":"Pellav2","t":"unpublished","r":null,"f":"SSL+pooling head","b":"w2v-BERT-2.0","p":580.5,"c":34,"o":true,"y":"","u":""},{"n":"tropa-voice-mini","t":"unpublished","r":null,"f":"SSL+pooling head","b":"XLS-R-300M","p":315.9,"c":34,"o":true,"y":"","u":""},{"n":"Spectra-0","t":"unpublished","r":null,"f":"ECAPA-TDNN","b":"XLS-R-300M","p":318.3,"c":34,"o":true,"y":"","u":""},{"n":"Forensics-WavLM-OCSoftmax","t":"unpublished","r":null,"f":"SSL+graph-attention head","b":"WavLM-Large","p":317.3,"c":34,"o":true,"y":"","u":""},{"n":"Forensics-WavLM-Base","t":"unpublished","r":null,"f":"SSL+graph-attention head","b":"WavLM-Large","p":317.3,"c":34,"o":true,"y":"","u":""},{"n":"Forensics-XLSR-Wild","t":"unpublished","r":null,"f":"SSL+graph-attention head","b":"XLS-R-300M","p":315.9,"c":34,"o":true,"y":"","u":""},{"n":"LaST-Net","t":"unpublished","r":null,"f":"SSL+temporal CNN","b":"XLS-R-300M","p":317.0,"c":34,"o":true,"y":"","u":""},{"n":"Thaki-VoiceSpoof-W2V2-Large","t":"unpublished","r":null,"f":"SSL+pooling head","b":"wav2vec2-Large-LS960","p":315.8,"c":34,"o":true,"y":"","u":""}],"bench":{"RuASD":[["XLS-R-2B-AntiDeepfake",2.172],["XLS-R-2B-AntiDeepfake-NDA",2.69],["XLS-R-1B-AntiDeepfake",2.369],["MMS-1B-AntiDeepfake-NDA",2.759],["XLS-R-1B-AntiDeepfake-NDA",2.893],["MMS-1B-AntiDeepfake",2.556],["DF Arena 1B",6.266],["MMS-300M-AntiDeepfake-NDA",3.853],["MMS-300M-AntiDeepfake",3.866],["Wav2Vec2-Large-AntiDeepfake-NDA",3.383],["Wav2Vec2-Large-AntiDeepfake",4.097],["DF Arena 500M",6.491],["XLSR-Nes2Net-LA",3.483],["HuBERT-XL-AntiDeepfake",5.904],["UTCN-XLSR2B-LogReg",6.729],["Wav2Vec2-Small-AntiDeepfake",8.287],["Codecfake-W2V2-AASIST-CoTrain",7.592],["Wav2Vec2-Small-AntiDeepfake-NDA",10.919],["Codecfake-W2V2-AASIST-Codec",9.443],["XLSR-MamBo",14.915],["HoliAntiSpoof",8.168],["Nes2Net-X-CtrSVDD",23.374],["DeepFense-CodecFake-W2V2-MLP",14.155],["XLSR-Mamba-DF",17.21],["XLSR-Conformer-TCM-DF",17.941],["SSL Feature Gating",16.006],["SONAR-Full",16.455],["HuBERT-XL-AntiDeepfake-NDA",15.331],["XLSR-SLS",15.497],["DPDA-GA-Mamba",17.55],["ProSDD-ASV5",26.872],["SSL-Mamba",15.722],["DPDA-GA-TCM",17.609],["XLSR-Mamba-LA",20.303],["Nes2Net",19.931],["Fake-Mamba",19.796],["DPDA-GA-AASIST",17.945],["WeDefense-W2V2-Large-MHFA",24.184],["SpoofSUPERB-XLSR",17.293],["Vocoded-VoxCeleb2-SSL-P3",19.872],["AMSDF",21.668],["AASIST3",24.672],["Vocoded-VoxCeleb2-SSL-P2",23.788],["ProSDD-ASV19",27.346],["SpoofSUPERB-UniSpeechSAT",21.306],["NII-SLT26-Whisper-FC",32.545],["WeDefense-WavLM-Base-Pruned",27.328],["NII-SLT26-Qwen2Audio-Gen",38.764],["W2V2-AASIST",24.036],["RawNetLite",48.18],["Whisper-MFCC-MesoNet",37.837],["Vocoded-VoxCeleb2-SSL-P1",33.538],["NII-SLT26-XLSR-FC",35.388],["NII-SLT26-Qwen2Audio-Cls",46.643],["CLAD",30.456],["WST-Graph-Q82",39.192],["RawBMamba",31.657],["Res2TCNGuard",32.135],["ResCapsGuard",32.009],["AASIST-L",35.919],["RawTFNet",40.006],["AASIST",35.514],["AASIST4 (ours)",1.259]],"RuASD-Hard":[["XLS-R-2B-AntiDeepfake",19.75],["XLS-R-2B-AntiDeepfake-NDA",19.13],["XLS-R-1B-AntiDeepfake",19.919],["MMS-1B-AntiDeepfake-NDA",19.487],["XLS-R-1B-AntiDeepfake-NDA",20.898],["MMS-1B-AntiDeepfake",20.227],["DF Arena 1B",23.963],["MMS-300M-AntiDeepfake-NDA",22.759],["MMS-300M-AntiDeepfake",23.173],["Wav2Vec2-Large-AntiDeepfake-NDA",24.442],["Wav2Vec2-Large-AntiDeepfake",25.585],["DF Arena 500M",24.092],["XLSR-Nes2Net-LA",25.519],["HuBERT-XL-AntiDeepfake",26.8],["UTCN-XLSR2B-LogReg",29.801],["Wav2Vec2-Small-AntiDeepfake",31.345],["Codecfake-W2V2-AASIST-CoTrain",32.029],["Wav2Vec2-Small-AntiDeepfake-NDA",32.185],["Codecfake-W2V2-AASIST-Codec",32.561],["XLSR-MamBo",29.422],["HoliAntiSpoof",35.745],["Nes2Net-X-CtrSVDD",40.924],["DeepFense-CodecFake-W2V2-MLP",33.45],["XLSR-Mamba-DF",31.898],["XLSR-Conformer-TCM-DF",37.504],["SSL Feature Gating",29.888],["SONAR-Full",31.825],["HuBERT-XL-AntiDeepfake-NDA",32.309],["XLSR-SLS",28.566],["DPDA-GA-Mamba",33.011],["ProSDD-ASV5",37.726],["SSL-Mamba",29.575],["DPDA-GA-TCM",33.674],["XLSR-Mamba-LA",40.768],["Nes2Net",33.913],["Fake-Mamba",37.265],["DPDA-GA-AASIST",31.206],["WeDefense-W2V2-Large-MHFA",31.374],["SpoofSUPERB-XLSR",30.818],["Vocoded-VoxCeleb2-SSL-P3",32.901],["AMSDF",34.004],["AASIST3",40.635],["Vocoded-VoxCeleb2-SSL-P2",38.328],["ProSDD-ASV19",35.136],["SpoofSUPERB-UniSpeechSAT",33.329],["NII-SLT26-Whisper-FC",37.977],["WeDefense-WavLM-Base-Pruned",33.339],["NII-SLT26-Qwen2Audio-Gen",33.94],["W2V2-AASIST",32.118],["RawNetLite",49.521],["Whisper-MFCC-MesoNet",35.965],["Vocoded-VoxCeleb2-SSL-P1",44.202],["NII-SLT26-XLSR-FC",41.659],["NII-SLT26-Qwen2Audio-Cls",40.742],["CLAD",33.578],["WST-Graph-Q82",38.827],["RawBMamba",33.348],["Res2TCNGuard",34.723],["ResCapsGuard",34.664],["AASIST-L",46.761],["RawTFNet",44.12],["AASIST",43.992],["AASIST4 (ours)",6.936]],"EchoOfDysarthria":[["XLS-R-2B-AntiDeepfake",8.982],["XLS-R-2B-AntiDeepfake-NDA",11.831],["XLS-R-1B-AntiDeepfake",13.305],["MMS-1B-AntiDeepfake-NDA",13.096],["XLS-R-1B-AntiDeepfake-NDA",14.696],["MMS-1B-AntiDeepfake",14.243],["DF Arena 1B",15.963],["MMS-300M-AntiDeepfake-NDA",14.698],["MMS-300M-AntiDeepfake",14.929],["Wav2Vec2-Large-AntiDeepfake-NDA",20.916],["Wav2Vec2-Large-AntiDeepfake",22.438],["DF Arena 500M",24.821],["XLSR-Nes2Net-LA",12.937],["HuBERT-XL-AntiDeepfake",27.6],["UTCN-XLSR2B-LogReg",34.071],["Wav2Vec2-Small-AntiDeepfake",23.192],["Codecfake-W2V2-AASIST-CoTrain",24.224],["Wav2Vec2-Small-AntiDeepfake-NDA",27.413],["Codecfake-W2V2-AASIST-Codec",25.708],["XLSR-MamBo",33.671],["HoliAntiSpoof",34.98],["Nes2Net-X-CtrSVDD",37.865],["DeepFense-CodecFake-W2V2-MLP",49.182],["XLSR-Mamba-DF",35.716],["XLSR-Conformer-TCM-DF",32.68],["SSL Feature Gating",36.148],["SONAR-Full",33.516],["HuBERT-XL-AntiDeepfake-NDA",49.12],["XLSR-SLS",36.292],["DPDA-GA-Mamba",34.368],["ProSDD-ASV5",37.274],["SSL-Mamba",39.248],["DPDA-GA-TCM",34.543],["XLSR-Mamba-LA",33.983],["Nes2Net",38.59],["Fake-Mamba",36.105],["DPDA-GA-AASIST",33.382],["WeDefense-W2V2-Large-MHFA",40.567],["SpoofSUPERB-XLSR",53.293],["Vocoded-VoxCeleb2-SSL-P3",52.981],["AMSDF",36.125],["AASIST3",37.289],["Vocoded-VoxCeleb2-SSL-P2",55.549],["ProSDD-ASV19",49.698],["SpoofSUPERB-UniSpeechSAT",43.988],["NII-SLT26-Whisper-FC",27.86],["WeDefense-WavLM-Base-Pruned",52.269],["NII-SLT26-Qwen2Audio-Gen",43.303],["W2V2-AASIST",37.509],["RawNetLite",39.952],["Whisper-MFCC-MesoNet",60.532],["Vocoded-VoxCeleb2-SSL-P1",74.201],["NII-SLT26-XLSR-FC",46.958],["NII-SLT26-Qwen2Audio-Cls",50.097],["CLAD",49.319],["WST-Graph-Q82",43.603],["RawBMamba",43.945],["Res2TCNGuard",44.01],["ResCapsGuard",44.521],["AASIST-L",50.684],["RawTFNet",43.54],["AASIST",55.44],["AASIST4 (ours)",1.555]],"ArA-DF-2026_Track1":[["XLS-R-2B-AntiDeepfake",5.967],["XLS-R-2B-AntiDeepfake-NDA",5.572],["XLS-R-1B-AntiDeepfake",6.311],["MMS-1B-AntiDeepfake-NDA",7.83],["XLS-R-1B-AntiDeepfake-NDA",6.158],["MMS-1B-AntiDeepfake",8.411],["DF Arena 1B",4.004],["MMS-300M-AntiDeepfake-NDA",9.116],["MMS-300M-AntiDeepfake",9.002],["Wav2Vec2-Large-AntiDeepfake-NDA",12.808],["Wav2Vec2-Large-AntiDeepfake",12.318],["DF Arena 500M",8.703],["XLSR-Nes2Net-LA",22.838],["HuBERT-XL-AntiDeepfake",13.367],["UTCN-XLSR2B-LogReg",11.713],["Wav2Vec2-Small-AntiDeepfake",19.553],["Codecfake-W2V2-AASIST-CoTrain",20.863],["Wav2Vec2-Small-AntiDeepfake-NDA",20.47],["Codecfake-W2V2-AASIST-Codec",22.726],["XLSR-MamBo",23.418],["HoliAntiSpoof",34.663],["Nes2Net-X-CtrSVDD",18.885],["DeepFense-CodecFake-W2V2-MLP",24.054],["XLSR-Mamba-DF",32.753],["XLSR-Conformer-TCM-DF",30.148],["SSL Feature Gating",35.123],["SONAR-Full",35.161],["HuBERT-XL-AntiDeepfake-NDA",29.862],["XLSR-SLS",39.194],["DPDA-GA-Mamba",34.44],["ProSDD-ASV5",26.356],["SSL-Mamba",36.951],["DPDA-GA-TCM",32.957],["XLSR-Mamba-LA",29.102],["Nes2Net",34.496],["Fake-Mamba",32.258],["DPDA-GA-AASIST",38.916],["WeDefense-W2V2-Large-MHFA",36.843],["SpoofSUPERB-XLSR",35.485],["Vocoded-VoxCeleb2-SSL-P3",38.142],["AMSDF",43.883],["AASIST3",45.85],["Vocoded-VoxCeleb2-SSL-P2",34.835],["ProSDD-ASV19",38.226],["SpoofSUPERB-UniSpeechSAT",44.977],["NII-SLT26-Whisper-FC",46.484],["WeDefense-WavLM-Base-Pruned",40.696],["NII-SLT26-Qwen2Audio-Gen",44.007],["W2V2-AASIST",49.405],["RawNetLite",40.283],["Whisper-MFCC-MesoNet",45.374],["Vocoded-VoxCeleb2-SSL-P1",34.864],["NII-SLT26-XLSR-FC",50.577],["NII-SLT26-Qwen2Audio-Cls",43.758],["CLAD",57.617],["WST-Graph-Q82",59.832],["RawBMamba",67.879],["Res2TCNGuard",68.745],["ResCapsGuard",67.501],["AASIST-L",65.408],["RawTFNet",70.601],["AASIST",67.036],["AASIST4 (ours)",4.717]],"ArA-DF-2026_Track2":[["XLS-R-2B-AntiDeepfake",10.943],["XLS-R-2B-AntiDeepfake-NDA",10.343],["XLS-R-1B-AntiDeepfake",11.067],["MMS-1B-AntiDeepfake-NDA",12.671],["XLS-R-1B-AntiDeepfake-NDA",11.889],["MMS-1B-AntiDeepfake",14.043],["DF Arena 1B",13.479],["MMS-300M-AntiDeepfake-NDA",14.599],["MMS-300M-AntiDeepfake",15.887],["Wav2Vec2-Large-AntiDeepfake-NDA",17.578],["Wav2Vec2-Large-AntiDeepfake",16.761],["DF Arena 500M",17.993],["XLSR-Nes2Net-LA",19.347],["HuBERT-XL-AntiDeepfake",17.336],["UTCN-XLSR2B-LogReg",22.008],["Wav2Vec2-Small-AntiDeepfake",23.766],["Codecfake-W2V2-AASIST-CoTrain",24.4],["Wav2Vec2-Small-AntiDeepfake-NDA",22.204],["Codecfake-W2V2-AASIST-Codec",25.088],["XLSR-MamBo",24.309],["HoliAntiSpoof",26.814],["Nes2Net-X-CtrSVDD",22.394],["DeepFense-CodecFake-W2V2-MLP",26.802],["XLSR-Mamba-DF",33.952],["XLSR-Conformer-TCM-DF",34.098],["SSL Feature Gating",37.536],["SONAR-Full",37.959],["HuBERT-XL-AntiDeepfake-NDA",29.542],["XLSR-SLS",36.736],["DPDA-GA-Mamba",42.17],["ProSDD-ASV5",33.532],["SSL-Mamba",40.591],["DPDA-GA-TCM",43.967],["XLSR-Mamba-LA",41.156],["Nes2Net",40.384],["Fake-Mamba",43.353],["DPDA-GA-AASIST",49.535],["WeDefense-W2V2-Large-MHFA",39.53],["SpoofSUPERB-XLSR",39.047],["Vocoded-VoxCeleb2-SSL-P3",35.037],["AMSDF",44.88],["AASIST3",36.794],["Vocoded-VoxCeleb2-SSL-P2",34.09],["ProSDD-ASV19",39.005],["SpoofSUPERB-UniSpeechSAT",47.136],["NII-SLT26-Whisper-FC",48.816],["WeDefense-WavLM-Base-Pruned",42.365],["NII-SLT26-Qwen2Audio-Gen",47.063],["W2V2-AASIST",64.391],["RawNetLite",40.164],["Whisper-MFCC-MesoNet",44.761],["Vocoded-VoxCeleb2-SSL-P1",38.969],["NII-SLT26-XLSR-FC",52.048],["NII-SLT26-Qwen2Audio-Cls",47.202],["CLAD",59.818],["WST-Graph-Q82",58.53],["RawBMamba",64.393],["Res2TCNGuard",65.17],["ResCapsGuard",67.848],["AASIST-L",61.946],["RawTFNet",66.964],["AASIST",64.504],["AASIST4 (ours)",5.446]],"LRLspoof":[["XLS-R-2B-AntiDeepfake",0.465],["XLS-R-2B-AntiDeepfake-NDA",0.324],["XLS-R-1B-AntiDeepfake",0.417],["MMS-1B-AntiDeepfake-NDA",0.342],["XLS-R-1B-AntiDeepfake-NDA",0.447],["MMS-1B-AntiDeepfake",1.72],["DF Arena 1B",0.445],["MMS-300M-AntiDeepfake-NDA",1.262],["MMS-300M-AntiDeepfake",2.271],["Wav2Vec2-Large-AntiDeepfake-NDA",0.174],["Wav2Vec2-Large-AntiDeepfake",0.064],["DF Arena 500M",1.607],["XLSR-Nes2Net-LA",0.724],["HuBERT-XL-AntiDeepfake",0.759],["UTCN-XLSR2B-LogReg",7.282],["Wav2Vec2-Small-AntiDeepfake",0.407],["Codecfake-W2V2-AASIST-CoTrain",2.134],["Wav2Vec2-Small-AntiDeepfake-NDA",0.252],["Codecfake-W2V2-AASIST-Codec",4.254],["XLSR-MamBo",11.432],["HoliAntiSpoof",16.918],["Nes2Net-X-CtrSVDD",6.03],["DeepFense-CodecFake-W2V2-MLP",7.29],["XLSR-Mamba-DF",24.318],["XLSR-Conformer-TCM-DF",24.356],["SSL Feature Gating",22.229],["SONAR-Full",21.442],["HuBERT-XL-AntiDeepfake-NDA",7.379],["XLSR-SLS",19.675],["DPDA-GA-Mamba",23.506],["ProSDD-ASV5",35.749],["SSL-Mamba",23.456],["DPDA-GA-TCM",24.608],["XLSR-Mamba-LA",23.104],["Nes2Net",25.267],["Fake-Mamba",15.081],["DPDA-GA-AASIST",22.402],["WeDefense-W2V2-Large-MHFA",8.626],["SpoofSUPERB-XLSR",26.671],["Vocoded-VoxCeleb2-SSL-P3",31.786],["AMSDF",38.96],["AASIST3",2.965],["Vocoded-VoxCeleb2-SSL-P2",24.162],["ProSDD-ASV19",33.583],["SpoofSUPERB-UniSpeechSAT",15.389],["NII-SLT26-Whisper-FC",10.087],["WeDefense-WavLM-Base-Pruned",32.21],["W2V2-AASIST",28.059],["RawNetLite",10.484],["Whisper-MFCC-MesoNet",47.617],["Vocoded-VoxCeleb2-SSL-P1",53.651],["NII-SLT26-XLSR-FC",50.716],["CLAD",22.21],["WST-Graph-Q82",36.629],["RawBMamba",34.131],["Res2TCNGuard",43.082],["ResCapsGuard",27.263],["AASIST-L",31.86],["RawTFNet",52.952],["AASIST",30.832],["AASIST4 (ours)",0.2]]},"t19":{"AD2R1":[["Res2TCNGuard",34.68],["AASIST3",36.58],["AI4TRUST 300M",15.37],["Nes2Net",19.77],["ResCapsGuard",34.1],["AI4TRUST 1B",10.58],["Wav2Vec2-AASIST",20.63],["XLSR-TCM",16.95],["XLSR-SLS",14.39],["AntiDeepfake 1B \u2020",2.16],["AntiDeepfake 2B \u2020",2.38],["DF Arena 500M \u2020",1.97],["AntiDeepfake 1B NDA \u2020",2.16],["DF Arena 1B \u2020",1.12],["AntiDeepfake 2B NDA \u2020",1.69],["AASIST4 (ours)",0.54]],"AD2R2":[["Res2TCNGuard",35.34],["AASIST3",37.35],["AI4TRUST 300M",16.3],["Nes2Net",19.37],["ResCapsGuard",35.51],["AI4TRUST 1B",10.53],["Wav2Vec2-AASIST",21.47],["XLSR-TCM",17.69],["XLSR-SLS",15.74],["AntiDeepfake 1B \u2020",2.12],["AntiDeepfake 2B \u2020",2.21],["DF Arena 500M \u2020",2.77],["AntiDeepfake 1B NDA \u2020",2.21],["DF Arena 1B \u2020",2.2],["AntiDeepfake 2B NDA \u2020",1.64],["AASIST4 (ours)",0.55]],"AD2EV":[["Res2TCNGuard",50.46],["AASIST3",47.19],["AI4TRUST 300M",42.48],["Nes2Net",30.24],["ResCapsGuard",41.32],["AI4TRUST 1B",40.93],["Wav2Vec2-AASIST",38.45],["XLSR-TCM",35.25],["XLSR-SLS",33.95],["AntiDeepfake 1B \u2020",22.83],["AntiDeepfake 2B \u2020",22.5],["DF Arena 500M \u2020",24.16],["AntiDeepfake 1B NDA \u2020",22.61],["DF Arena 1B \u2020",22.21],["AntiDeepfake 2B NDA \u2020",19.88],["AASIST4 (ours)",8.09]],"AD3R1":[["Res2TCNGuard",48.05],["AASIST3",41.33],["AI4TRUST 300M",14.52],["Nes2Net",38.34],["ResCapsGuard",34.35],["AI4TRUST 1B",32.59],["Wav2Vec2-AASIST",19.94],["XLSR-TCM",21.91],["XLSR-SLS",19.37],["AntiDeepfake 1B \u2020",4.88],["AntiDeepfake 2B \u2020",4.03],["DF Arena 500M \u2020",7.44],["AntiDeepfake 1B NDA \u2020",5.09],["DF Arena 1B \u2020",5.09],["AntiDeepfake 2B NDA \u2020",3.43],["AASIST4 (ours)",0.97]],"AD3R2":[["Res2TCNGuard",39.56],["AASIST3",55.72],["AI4TRUST 300M",24.24],["Nes2Net",43.89],["ResCapsGuard",40.77],["AI4TRUST 1B",29.39],["Wav2Vec2-AASIST",23.49],["XLSR-TCM",18.63],["XLSR-SLS",21.1],["AntiDeepfake 1B \u2020",8.2],["AntiDeepfake 2B \u2020",7.27],["DF Arena 500M \u2020",12.32],["AntiDeepfake 1B NDA \u2020",8.72],["DF Arena 1B \u2020",11.56],["AntiDeepfake 2B NDA \u2020",8.02],["AASIST4 (ours)",3.96]],"AS19E":[["Res2TCNGuard",7.49],["AASIST3",27.59],["AI4TRUST 300M",5.43],["Nes2Net",18.6],["ResCapsGuard",13.34],["AI4TRUST 1B",0.41],["Wav2Vec2-AASIST",0.15],["XLSR-TCM",0.15],["XLSR-SLS",0.23],["AASIST4 (ours)",0.05]],"AS24E":[["Res2TCNGuard",37.62],["AASIST3",41.0],["AI4TRUST 300M",39.38],["Nes2Net",7.47],["ResCapsGuard",50.25],["AI4TRUST 1B",26.51],["Wav2Vec2-AASIST",20.0],["XLSR-TCM",19.51],["XLSR-SLS",17.69],["AASIST4 (ours)",10.34]],"CDTED":[["Res2TCNGuard",68.97],["AASIST3",37.09],["AI4TRUST 300M",4.95],["Nes2Net",1.79],["ResCapsGuard",54.72],["AI4TRUST 1B",1.94],["Wav2Vec2-AASIST",3.58],["XLSR-TCM",7.12],["XLSR-SLS",3.85],["AASIST4 (ours)",0.0]],"DFDTS":[["Res2TCNGuard",34.14],["AASIST3",17.97],["AI4TRUST 300M",10.65],["Nes2Net",23.84],["ResCapsGuard",33.54],["AI4TRUST 1B",6.51],["Wav2Vec2-AASIST",12.29],["XLSR-TCM",9.83],["XLSR-SLS",7.44],["AASIST4 (ours)",0.0]],"EMFTS":[["Res2TCNGuard",18.41],["AASIST3",25.42],["AI4TRUST 300M",10.06],["Nes2Net",0.5],["ResCapsGuard",36.31],["AI4TRUST 1B",1.36],["Wav2Vec2-AASIST",4.65],["XLSR-TCM",1.09],["XLSR-SLS",0.6],["AntiDeepfake 1B \u2020",1.11],["AntiDeepfake 2B \u2020",1.95],["DF Arena 500M \u2020",2.61],["AntiDeepfake 1B NDA \u2020",1.77],["DF Arena 1B \u2020",1.89],["AntiDeepfake 2B NDA \u2020",1.83],["AASIST4 (ours)",0.01]],"RUHRD":[["Res2TCNGuard",40.79],["AASIST3",10.97],["AI4TRUST 300M",14.88],["Nes2Net",45.74],["ResCapsGuard",27.84],["AI4TRUST 1B",7.12],["Wav2Vec2-AASIST",34.96],["XLSR-TCM",43.72],["XLSR-SLS",38.85],["AntiDeepfake 1B \u2020",2.66],["AntiDeepfake 2B \u2020",2.58],["DF Arena 500M \u2020",5.47],["AntiDeepfake 1B NDA \u2020",4.21],["DF Arena 1B \u2020",2.27],["AntiDeepfake 2B NDA \u2020",1.59],["AASIST4 (ours)",0.98]],"ITWLD":[["Res2TCNGuard",49.25],["AASIST3",39.63],["AI4TRUST 300M",4.35],["Nes2Net",23.93],["ResCapsGuard",49.02],["AI4TRUST 1B",4.29],["Wav2Vec2-AASIST",8.31],["XLSR-TCM",7.77],["XLSR-SLS",7.45],["AntiDeepfake 1B \u2020",4.24],["AntiDeepfake 2B \u2020",2.81],["DF Arena 500M \u2020",1.87],["AntiDeepfake 1B NDA \u2020",3.95],["DF Arena 1B \u2020",0.9],["AntiDeepfake 2B NDA \u2020",2.99],["AASIST4 (ours)",0.98]],"LSVTS":[["Res2TCNGuard",39.89],["AASIST3",40.09],["AI4TRUST 300M",11.16],["Nes2Net",7.21],["ResCapsGuard",50.99],["AI4TRUST 1B",1.21],["Wav2Vec2-AASIST",2.68],["XLSR-TCM",2.55],["XLSR-SLS",1.86],["AASIST4 (ours)",0.08]],"SONAR":[["Res2TCNGuard",49.21],["AASIST3",35.84],["AI4TRUST 300M",17.91],["Nes2Net",28.73],["ResCapsGuard",47.29],["AI4TRUST 1B",13.02],["Wav2Vec2-AASIST",28.37],["XLSR-TCM",29.12],["XLSR-SLS",24.14],["DF Arena 500M \u2020",2.13],["DF Arena 1B \u2020",1.07],["AASIST4 (ours)",1.14]],"WUKNG":[["Res2TCNGuard",42.73],["AASIST3",38.8],["AI4TRUST 300M",38.83],["Nes2Net",34.08],["ResCapsGuard",22.7],["AI4TRUST 1B",29.21],["Wav2Vec2-AASIST",18.18],["XLSR-TCM",15.86],["XLSR-SLS",16.97],["AntiDeepfake 1B \u2020",21.84],["AntiDeepfake 2B \u2020",20.49],["DF Arena 500M \u2020",18.79],["AntiDeepfake 1B NDA \u2020",17.1],["DF Arena 1B \u2020",14.69],["AntiDeepfake 2B NDA \u2020",13.59],["AASIST4 (ours)",4.51]]}}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const press = (group, on) => group.forEach(b => b.setAttribute("aria-pressed", b === on));
+
+/* hero scanner */
+{
+  const cv = $("wave"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, t = 0, clip = 1, fake = true, x0 = 0;
+  const size = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  const amp = (x, k) => { const a = Math.sin(x * .045 + k) * .5 + Math.sin(x * .013 + k * 1.7) * .35 + Math.sin(x * .11 + k * .3) * .15; return Math.abs(a); };
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    const n = Math.floor(W / 6), sweep = (t % 260) / 260 * W;
+    for (let i = 0; i < n; i++) {
+      const x = i * 6 + 2, a = amp(i * 6 + x0, clip) * (H * .42) + 2;
+      const seen = x < sweep;
+      ctx.fillStyle = seen ? (fake ? "#ff5a36" : "#2ad19a") : "#5b7cff";
+      ctx.globalAlpha = seen ? .95 : .55;
+      ctx.fillRect(x, H / 2 - a, 3, a * 2);
+    }
+    ctx.globalAlpha = 1; ctx.fillStyle = "#ffffff"; ctx.fillRect(sweep, 6, 2, H - 12);
+  };
+  const v = $("verdict"), m = $("meter"), c = $("clip");
+  const tick = () => {
+    t += 1.6; x0 += .6;
+    if (t % 260 < 1.6) { clip++; fake = Math.random() < .5; c.textContent = "clip " + String(clip).padStart(4, "0"); v.className = "verdict"; v.textContent = "scanning…"; m.style.width = "50%"; }
+    if (Math.abs(t % 260 - 200) < .8) { v.className = "verdict " + (fake ? "fake" : "real"); v.textContent = fake ? "spoof" : "bona fide"; m.style.width = fake ? (82 + Math.random() * 15) + "%" : (3 + Math.random() * 12) + "%"; }
+    draw(); requestAnimationFrame(tick);
+  };
+  if (still) { size(); t = 259; fake = true; draw(); v.className = "verdict fake"; v.textContent = "spoof"; m.style.width = "90%"; }
+  else requestAnimationFrame(tick);
+}
+
+/* comparison bars */
+{
+  const S9 = [["AASIST4 (ours)",3.44],["AntiDeepfake 2B NDA",10.34],["DF Arena 1B",11.32],["AntiDeepfake 1B NDA",13.15],["DF Arena 500M",14.08],["AntiDeepfake 2B",15.12],["AntiDeepfake 1B",16.12],["XLSR-SLS",19.69],["XLSR-TCM",20.23],["Wav2Vec2-AASIST",22.43],["AI4TRUST 1B",23.31],["ResCapsGuard",27.53],["Nes2Net",28.98],["AI4TRUST 300M",31.19],["Res2TCNGuard",43.95]];
+  const S15 = [["AASIST4 (ours)",4.05],["XLSR-SLS",16.29],["XLSR-TCM",17.19],["Wav2Vec2-AASIST",18.93],["AI4TRUST 1B",19.52],["Nes2Net",22.70],["ResCapsGuard",30.55],["AI4TRUST 300M",30.81],["Res2TCNGuard",38.74]];
+  const box = $("cmp"), b9 = $("s9"), b15 = $("s15");
+  const show = (rows, btn, k) => {
+    press([b9, b15], btn); $("kick").innerHTML = k + "<small> lower EER</small>";
+    box.innerHTML = rows.map(([n, v]) => `<div class="bar${n.startsWith("AASIST4") ? " me" : ""}"><span>${esc(n)}</span><div class="t"><i style="width:0"></i></div><em>${v.toFixed(2)}</em></div>`).join("");
+    requestAnimationFrame(() => box.querySelectorAll(".t i").forEach((el, i) => el.style.width = (rows[i][1] / 45 * 100) + "%"));
+  };
+  b9.onclick = () => show(S9, b9, "3×"); b15.onclick = () => show(S15, b15, "4×");
+  show(S9, b9, "3×");
+}
+
+/* benchmark explorer */
+{
+  const ARENA = "All 62 published Arena systems, scored by the Arena pipeline on the same trials.";
+  const T19 = "Report Table 19: AASIST4 against 15 released detectors (one 4.04 s window; † scored by the Arena pipeline). Detectors trained on this set are left out.";
+  const G = [
+    {n:"Additional benchmarks", src:"bench", sets:[
+      ["RuASD","RuASD","Russian: 228,266 fakes from 37 TTS and voice-cloning systems and 147,097 real utterances from eight corpora. "+ARENA],
+      ["RuASD-Hard","RuASD-Hard","RuASD speech through 35 reverberation, noise and codec conditions. "+ARENA],
+      ["EchoOfDysarthria","EchoOfDysarthria","Real and synthetic dysarthric speech in English, Russian and Chinese, from 18 TTS variants. "+ARENA],
+      ["ArA-DF-2026_Track1","ArA-DF Track 1","External benchmark, not ours: the ArA-DF 2026 Arabic speech deepfake detection challenge by ArabicSpeech, track 1. "+ARENA],
+      ["ArA-DF-2026_Track2","ArA-DF Track 2","External benchmark, not ours: the ArA-DF 2026 Arabic speech deepfake detection challenge by ArabicSpeech, track 2. "+ARENA],
+      ["LRLspoof","LRLspoof","1,304,455 synthetic utterances in 66 languages from 24 TTS systems, spoof only. Metric: share of fakes accepted (1 − SRR) at each system's DeepVoice threshold. "+ARENA]]},
+    {n:"Test sets", src:"t19", sets:[
+      ["AD2R1","ADD 2022 R1",1],["AD2R2","ADD 2022 R2",1],["AD2EV","ADD 2022 eval",1],["AD3R1","ADD 2023 R1",1],["AD3R2","ADD 2023 R2",1],
+      ["AS19E","ASVspoof 2019",1],["AS24E","ASVspoof 5",1],["CDTED","CD-ADD",2],["DFDTS","DFADD",1],["EMFTS","EmoFake",1],
+      ["RUHRD","RUHRD",0],["ITWLD","In-the-Wild",0],["LSVTS","LibriSeVoc",1],["SONAR","SONAR",0],["WUKNG","VoiceWukong",0]]}];
+  const OV = ["No part of this corpus is in AASIST4's training data.", "The train split of this corpus is in AASIST4's training data; the test split is not.", "A different subset of this corpus (LibriTTS) is in AASIST4's training data; this Tedlium test set is not."];
+  const gseg = $("gseg"), seg = $("bseg"), list = $("blist"), all = $("ball");
+  gseg.innerHTML = G.map((g, i) => `<button type="button" aria-pressed="${i === 0}">${esc(g.n)} <span style="opacity:.6">${g.sets.length}</span></button>`).join("");
+  const gb = [...gseg.querySelectorAll("button")];
+  let open = false;
+  const show = (g, i) => {
+    const grp = G[g], set = grp.sets[i];
+    [...seg.querySelectorAll("button")].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+    const rows = D[grp.src][set[0]].slice().sort((a, c) => a[1] - c[1]);
+    const isMe = r => r[0].startsWith("AASIST4");
+    const me = rows.findIndex(isMe), others = rows.filter(r => !isMe(r));
+    const vals = others.map(r => r[1]), med = vals[Math.floor(vals.length / 2)], best = others[0];
+    $("bname").textContent = set[1];
+    $("bdesc").textContent = grp.src === "t19" ? T19 + " " + OV[set[2]] : set[2];
+    $("bval").textContent = rows[me][1].toFixed(2) + "%";
+    const mv = rows[me][1], rk = vals.filter(v => v < mv).length + 1, tie = vals.some(v => v === mv);
+    $("brank").textContent = `AASIST4 is #${rk}${tie ? " (tied)" : ""} of ${rows.length}`;
+    $("bdl").innerHTML = `<dt>Metric</dt><dd>${set[0] === "LRLspoof" ? "1 − SRR" : "EER"}, lower is better</dd><dt>Best other system</dt><dd>${esc(best[0])} · ${best[1].toFixed(2)}%</dd><dt>Median other system</dt><dd>${med.toFixed(1)}%</dd>`;
+    const top = Math.max(1, ...rows.map(r => r[1]));
+    list.innerHTML = rows.map(([n, v], j) => `<div class="bar${isMe([n]) ? " me" : ""}${j >= 12 && !isMe([n]) ? " more" : ""}"><span>${esc(n.replace(" (ours)", ""))}</span><div class="t"><i style="width:${Math.max(.6, v / top * 100)}%"></i></div><em>${v.toFixed(2)}</em></div>`).join("");
+    all.hidden = rows.length <= 12;
+  };
+  const pick = g => {
+    gb.forEach((b, j) => b.setAttribute("aria-pressed", j === g));
+    seg.innerHTML = G[g].sets.map((s, i) => `<button type="button" aria-pressed="${i === 0}">${esc(s[1])}</button>`).join("");
+    [...seg.querySelectorAll("button")].forEach((b, i) => b.onclick = () => show(g, i));
+    show(g, 0);
+  };
+  gb.forEach((b, g) => b.onclick = () => pick(g));
+  all.onclick = () => { open = !open; list.classList.toggle("showall", open); all.textContent = open ? "Show top 12" : "Show all systems"; };
+  pick(0);
+}
+
+/* architecture */
+{
+  const P = [
+    ["W2V-BERT 2.0", "580.5 M parameters · 24 Conformer layers", "A self-supervised speech encoder pre-trained on 4.5 M hours in more than 143 languages. In the study it beat XLS-R and OmniASR encoders up to five times its size."],
+    ["Layer weights", "25 learned weights", "Instead of the last layer only, all 25 hidden states are mixed by learned softmax weights, so the back-end sees low-level acoustics and high-level content at once."],
+    ["Bridge and ConvNeXt", "0.15 M + 0.38 M parameters · 6 blocks", "A bridge MLP projects the encoder features; six ConvNeXt blocks with temporal position embeddings replace AASIST's residual encoder."],
+    ["Spectral and temporal graphs", "attention pooling + GAT", "Attention pooling turns the feature map into spectral and temporal node sets; a graph-attention layer models each."],
+    ["Eight HS-GAL branches", "0.31 M parameters · 8 × 3 layers", "Each branch stacks three heterogeneous graph-attention layers that let spectral and temporal nodes talk through a shared stack node. AASIST had four branches of two."],
+    ["Read-out", "max over branches · linear", "Branch outputs are combined by an element-wise maximum, so the strongest evidence wins; max and mean statistics of each node type feed a linear layer that gives the score."]];
+  const chips = $("chips");
+  chips.innerHTML = P.map((p, i) => `<button type="button" aria-pressed="${i === 0}">${esc(p[0])}</button>`).join("");
+  const bs = [...chips.querySelectorAll("button")];
+  const show = i => { press(bs, bs[i]); $("pt").textContent = P[i][0]; $("ps").textContent = P[i][1]; $("pd").textContent = P[i][2]; };
+  bs.forEach((b, i) => b.onclick = () => show(i)); show(0);
+}
+
+/* findings */
+{
+  const F = [
+    ["The front-end decides first", "−34%", "W2V-BERT 2.0 cuts the pooled test EER by a third compared with XLS-R 300M (6.09 → 4.05%). XLS-R and OmniASR encoders of 1–3 B parameters stay at 5.7% or above."],
+    ["Data beats architecture", "18.9 → 7.3%", "The same XLS-R + AASIST model, trained on our mixture instead of ASVspoof 2019, drops from 18.93% to 7.31% pooled test EER. Across pairs, our data makes the same design two to five times better."],
+    ["Augmentation is not optional", "+59%", "Without augmentation the pooled test EER is 59% worse. Codec simulation and waveform augmentation help most, against channel and acoustic degradation; no single group replaces the full pipeline."],
+    ["The back-end still matters", "graph > heads", "A graph back-end over all SSL layers beats generic heads of equal size. KAN layers, the core of AASIST3, do not help at scale."],
+    ["Only hard test sets tell", "ρ = 0.15", "The ranking of augmentation profiles on development data is nearly unrelated to their ranking on test data. Real differences appear on ASVspoof 5, VoiceWukong, SONAR and the ADD sets; easier benchmarks are close to saturated."]];
+  const box = $("find");
+  box.innerHTML = F.map((f, i) => `<button type="button" aria-pressed="${i === 0}"><span>${i + 1}</span>${esc(f[0])}</button>`).join("");
+  const bs = [...box.querySelectorAll("button")];
+  const show = i => { press(bs, bs[i]); $("fn").textContent = F[i][1]; $("ft").textContent = F[i][0]; $("fd").textContent = F[i][2]; };
+  bs.forEach((b, i) => b.onclick = () => show(i)); show(0);
+}
+
+/* arena table */
+{
+  const A4 = {n:"AASIST4 (ours)", t:"gold", r:1, f:"AASIST", b:"W2V-BERT 2.0", p:581, c:34, o:true, me:true};
+  const sys = [A4].concat(D.sys.map(s => ({...s, r: s.r == null ? null : s.r + 1})).sort((a, b) => (a.r ?? 999) - (b.r ?? 999) || a.n.localeCompare(b.n)));
+  const render = () => {
+    const q = $("q").value.trim().toLowerCase();
+    const rows = sys.filter(s => !q || [s.n, s.f, s.b, s.t].join(" ").toLowerCase().includes(q));
+    $("sysb").innerHTML = rows.map(s => `<tr${s.me ? ' class="me"' : ""}><td class="r">${s.r ?? "–"}</td><td>${s.u ? `<a href="${esc(s.u)}">${esc(s.n)}</a>` : esc(s.n)}</td><td><span class="tier ${esc(s.t)}">${esc(s.t)}</span></td><td>${esc(s.f)}</td><td>${esc(s.b)}</td><td class="r">${s.p == null ? "–" : esc(s.p >= 100 ? Math.round(s.p) : s.p)}</td><td class="r">${s.c == null ? "–" : esc(s.c) + " / 34"}</td><td>${s.o ? "open" : "closed"}</td></tr>`).join("");
+    $("cnt").textContent = rows.length + " of " + sys.length + " systems";
+  };
+  $("q").addEventListener("input", render); render();
+}
+
+/* nav highlight */
+{
+  const links = [...document.querySelectorAll("#nav a")];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});
+  links.forEach(l => { const s = document.querySelector(l.getAttribute("href")); if (s) io.observe(s); });
+}
+
+/* copy */
+{
+  const btn = $("copy");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("bibtex").textContent); btn.textContent = "Copied"; } catch (e) { btn.textContent = "Select and copy"; }
+    setTimeout(() => btn.textContent = "Copy", 1800);
+  });
+}
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </body>
 </html>
